@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto | Nodos Electrónica e Informática</title>
+    <meta name="description" content="Contactá a Nodos Electrónica e Informática. Solicitá turno para diagnóstico, presupuesto sin cargo. WhatsApp, teléfono y formulario de contacto.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                            950: '#0f1d3d',
+                        },
+                        accent: {
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                        },
+                        nodos: {
+                            dark: '#0a0e1a',
+                            darker: '#060a14',
+                            card: '#111827',
+                            border: '#1e293b',
+                            text: '#94a3b8',
+                            light: '#f1f5f9',
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['Outfit', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Outfit', sans-serif;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0e1a; }
+        ::-webkit-scrollbar-thumb { background: #1e40af; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #2563eb; }
+        
+        /* Hamburger animation */
+        .hamburger-line {
+            transition: all 0.3s ease;
+        }
+        .hamburger-active .hamburger-line:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+        .hamburger-active .hamburger-line:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger-active .hamburger-line:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+        
+        /* Mobile menu */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+        
+        /* Smooth scroll */
+        html { scroll-behavior: smooth; }
+        
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(135deg, #3b82f6, #0ea5e9, #38bdf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Card hover glow */
+        .card-glow {
+            transition: all 0.4s ease;
+        }
+        .card-glow:hover {
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.15);
+        }
+        
+        /* Gradient border */
+        .gradient-border-top {
+            position: relative;
+        }
+        .gradient-border-top::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #1e40af, #3b82f6, #0ea5e9, #38bdf8, #3b82f6, #1e40af);
+        }
+        
+        /* Pulse animation for scroll indicator */
+        @keyframes scrollPulse {
+            0%, 100% { transform: translateY(0); opacity: 1; }
+            50% { transform: translateY(10px); opacity: 0.5; }
+        }
+        .scroll-indicator {
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+        
+        /* Fade in animation */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-nodos-dark text-white font-body">
+
+    <!-- ==================== HEADER ==================== -->
+    <header id="main-header" class="fixed top-0 left-0 w-full z-50 transition-all duration-500">
+        <div class="bg-nodos-dark/80 backdrop-blur-xl border-b border-white/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-20">
+                    
+                    <!-- Logo -->
+                    <a href="index.html" class="flex items-center gap-3 group">
+                        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-primary-600 to-accent-500 flex items-center justify-center transform group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-microchip text-white text-lg"></i>
+                        </div>
+                        <div class="font-heading">
+                            <span class="text-xl font-bold text-white">NODOS</span>
+                            <span class="text-xl font-bold gradient-text"> ELECTRÓNICA</span>
+                            <span class="hidden sm:inline text-xs text-nodos-text block -mt-1 tracking-[0.2em] uppercase">Informática</span>
+                        </div>
+                    </a>
+                    
+                    <!-- Desktop Navigation -->
+                    <nav class="hidden lg:flex items-center gap-8">
+                        <a href="index.html" class="relative text-sm font-medium text-nodos-text hover:text-accent-400 transition-colors duration-300 group">
+                            Inicio
+                            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-accent-400 group-hover:w-full transition-all duration-300"></span>
+                        </a>
+                        <a href="servicios.html" class="relative text-sm font-medium text-nodos-text hover:text-accent-400 transition-colors duration-300 group">
+                            Servicios
+                            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-accent-400 group-hover:w-full transition-all duration-300"></span>
+                        </a>
+                        <a href="contacto.html" class="relative text-sm font-medium text-accent-400 hover:text-accent-400 transition-colors duration-300 group">
+                            Contacto
+                            <span class="absolute bottom-0 left-0 w-full h-0.5 bg-accent-400 transition-all duration-300"></span>
+                        </a>
+                    </nav>
+                    
+                    <!-- CTA Button + Hamburger -->
+                    <div class="flex items-center gap-4">
+                        <a href="contacto.html" class="hidden md:inline-flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-primary-600 to-accent-500 text-white text-sm font-semibold rounded-lg hover:scale-105 hover:shadow-lg hover:shadow-primary-600/25 transition-all duration-300">
+                            <i class="fas fa-headset text-xs"></i>
+                            Solicitar Turno
+                        </a>
+                        
+                        <!-- Hamburger Button -->
+                        <button id="hamburger-btn" class="lg:hidden flex flex-col items-center justify-center w-10 h-10 gap-1.5" aria-label="Menú">
+                            <span class="hamburger-line w-6 h-0.5 bg-white rounded-full"></span>
+                            <span class="hamburger-line w-6 h-0.5 bg-white rounded-full"></span>
+                            <span class="hamburger-line w-6 h-0.5 bg-white rounded-full"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Gradient decorative line -->
+            <div class="h-[2px] bg-gradient-to-r from-transparent via-primary-600 to-transparent opacity-50"></div>
+        </div>
+    </header>
+    
+    <!-- ==================== MOBILE MENU ==================== -->
+    <div id="mobile-menu" class="mobile-menu fixed inset-0 z-40 lg:hidden">
+        <div class="absolute inset-0 bg-nodos-darker/95 backdrop-blur-xl"></div>
+        <div class="relative flex flex-col items-center justify-center h-full gap-8">
+            <a href="index.html" class="text-3xl font-heading font-bold text-white hover:text-accent-400 transition-colors duration-300">Inicio</a>
+            <a href="servicios.html" class="text-3xl font-heading font-bold text-white hover:text-accent-400 transition-colors duration-300">Servicios</a>
+            <a href="contacto.html" class="text-3xl font-heading font-bold gradient-text hover:text-accent-400 transition-colors duration-300">Contacto</a>
+            <a href="contacto.html" class="mt-4 inline-flex items-center gap-2 px-8 py-3 bg-gradient-to-r from-primary-600 to-accent-500 text-white font-semibold rounded-lg hover:scale-105 transition-all duration-300">
+                <i class="fas fa-headset"></i>
+                Solicitar Turno
+            </a>
+        </div>
+    </div>
+    
+    <!-- Mobile Menu Script -->
+    <script>
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        hamburgerBtn.addEventListener('click', () => {
+            hamburgerBtn.classList.toggle('hamburger-active');
+            mobileMenu.classList.toggle('active');
+            document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+        });
+        
+        // Close mobile menu on link click
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburgerBtn.classList.remove('hamburger-active');
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+        
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('main-header');
+            if (window.scrollY > 100) {
+                header.classList.add('shadow-2xl');
+            } else {
+                header.classList.remove('shadow-2xl');
+            }
+        });
+    </script>
+
+    <!-- Main content wrapper -->
+    <main>
+
+<!-- ==================== HERO ==================== -->
+<section class="relative pt-32 pb-16 bg-nodos-darker overflow-hidden">
+    <div class="absolute inset-0 opacity-5">
+        <div class="absolute inset-0" style="background-image: radial-gradient(circle at 1px 1px, rgba(59,130,246,0.3) 1px, transparent 0); background-size: 40px 40px;"></div>
+    </div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 class="font-heading font-black text-5xl sm:text-6xl lg:text-7xl text-white mb-4">
+            <span class="gradient-text">Contacto</span>
+        </h1>
+        <p class="text-nodos-text text-lg max-w-2xl mx-auto mb-8">Estamos para ayudarte. Consultanos por WhatsApp, teléfono o completá el formulario y te respondemos a la brevedad.</p>
+        <div class="flex items-center justify-center gap-3">
+            <div class="w-12 h-[2px] bg-gradient-to-r from-transparent to-primary-500"></div>
+            <div class="w-2 h-2 rounded-full bg-accent-400"></div>
+            <div class="w-12 h-[2px] bg-gradient-to-l from-transparent to-primary-500"></div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== CONTENIDO PRINCIPAL ==================== -->
+<section class="py-20 bg-nodos-light">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-5 gap-10">
+            
+            <!-- IZQUIERDA - Información -->
+            <div class="lg:col-span-2 space-y-6" data-animate>
+                <!-- Card principal -->
+                <div class="bg-nodos-card border border-nodos-border rounded-2xl overflow-hidden relative">
+                    <div class="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-primary-600 to-accent-500"></div>
+                    <div class="p-8">
+                        <h2 class="font-heading font-bold text-2xl text-white mb-6">Información de contacto</h2>
+                        
+                        <div class="space-y-5">
+                            <!-- Horarios -->
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-primary-900/50 flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-clock text-accent-400"></i>
+                                </div>
+                                <div>
+                                    <p class="text-white font-semibold text-sm mb-1">Horarios de atención</p>
+                                    <p class="text-nodos-text text-sm">Lun a Vie: 9:00 - 18:00</p>
+                                    <p class="text-nodos-text text-sm">Sábados: 9:00 - 13:00</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Ubicación -->
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-primary-900/50 flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-map-marker-alt text-accent-400"></i>
+                                </div>
+                                <div>
+                                    <p class="text-white font-semibold text-sm mb-1">Ubicación</p>
+                                    <p class="text-nodos-text text-sm">Av. Tecnología 1234<br>Ciudad, Provincia</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Teléfono -->
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-primary-900/50 flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-phone text-accent-400"></i>
+                                </div>
+                                <div>
+                                    <p class="text-white font-semibold text-sm mb-1">Teléfono</p>
+                                    <a href="tel:+5491112345678" class="text-nodos-text text-sm hover:text-accent-400 transition-colors">(011) 1234-5678</a>
+                                </div>
+                            </div>
+                            
+                            <!-- WhatsApp -->
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-green-900/50 flex items-center justify-center flex-shrink-0">
+                                    <i class="fab fa-whatsapp text-green-400"></i>
+                                </div>
+                                <div>
+                                    <p class="text-white font-semibold text-sm mb-1">WhatsApp</p>
+                                    <a href="https://wa.me/5491112345678" class="text-nodos-text text-sm hover:text-green-400 transition-colors">+54 9 11 1234-5678</a>
+                                </div>
+                            </div>
+                            
+                            <!-- Email -->
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-primary-900/50 flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-envelope text-accent-400"></i>
+                                </div>
+                                <div>
+                                    <p class="text-white font-semibold text-sm mb-1">Email</p>
+                                    <a href="mailto:info@nodoselectronica.com" class="text-nodos-text text-sm hover:text-accent-400 transition-colors">info@nodoselectronica.com</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Nota -->
+                        <div class="mt-8 p-4 rounded-xl bg-primary-900/20 border border-primary-800/30">
+                            <p class="text-primary-300 text-xs leading-relaxed">
+                                <i class="fas fa-info-circle mr-1"></i>
+                                Para diagnósticos especializados y reparaciones complejas, te recomendamos agendar turno previamente. Atendemos empresas con servicio a domicilio.
+                            </p>
+                        </div>
+                        
+                        <!-- Redes sociales -->
+                        <div class="mt-8">
+                            <p class="text-white font-semibold text-sm mb-4">Seguinos en redes</p>
+                            <div class="flex gap-3">
+                                <a href="#" class="w-12 h-12 rounded-xl bg-nodos-dark border border-nodos-border flex items-center justify-center text-nodos-text hover:text-accent-400 hover:border-accent-500/50 hover:scale-110 transition-all duration-300">
+                                    <i class="fab fa-facebook-f text-lg"></i>
+                                </a>
+                                <a href="#" class="w-12 h-12 rounded-xl bg-nodos-dark border border-nodos-border flex items-center justify-center text-nodos-text hover:text-pink-400 hover:border-pink-500/50 hover:scale-110 transition-all duration-300">
+                                    <i class="fab fa-instagram text-lg"></i>
+                                </a>
+                                <a href="#" class="w-12 h-12 rounded-xl bg-nodos-dark border border-nodos-border flex items-center justify-center text-nodos-text hover:text-green-400 hover:border-green-500/50 hover:scale-110 transition-all duration-300">
+                                    <i class="fab fa-whatsapp text-lg"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- DERECHA - Formulario -->
+            <div class="lg:col-span-3" data-animate>
+                <div class="bg-nodos-card border border-nodos-border rounded-2xl overflow-hidden relative gradient-border-top">
+                    <div class="p-8 sm:p-10">
+                        <h2 class="font-heading font-bold text-2xl text-white mb-2">Envianos tu consulta</h2>
+                        <p class="text-nodos-text text-sm mb-8">Completá el formulario y te respondemos a la brevedad.</p>
+                        
+                        <form action="#" method="POST" class="space-y-5">
+                            <div class="grid sm:grid-cols-2 gap-5">
+                                <!-- Nombre -->
+                                <div>
+                                    <label for="nombre" class="block text-white text-sm font-medium mb-2">Nombre completo *</label>
+                                    <input type="text" id="nombre" name="nombre" required
+                                        class="w-full px-4 py-3 bg-nodos-dark border border-nodos-border rounded-xl text-white placeholder-gray-500 text-sm focus:outline-none focus:border-accent-500 focus:ring-1 focus:ring-accent-500/50 transition-all duration-300"
+                                        placeholder="Tu nombre">
+                                </div>
+                                <!-- Email -->
+                                <div class="sm:mb-0">
+                                    <label for="email" class="block text-white text-sm font-medium mb-2">Email *</label>
+                                    <input type="email" id="email" name="email" required
+                                        class="w-full px-4 py-3 bg-nodos-dark border border-nodos-border rounded-xl text-white placeholder-gray-500 text-sm focus:outline-none focus:border-accent-500 focus:ring-1 focus:ring-accent-500/50 transition-all duration-300"
+                                        placeholder="tu@email.com">
+                                </div>
+                            </div>
+                            
+                            <div class="grid sm:grid-cols-2 gap-5">
+                                <!-- Teléfono -->
+                                <div>
+                                    <label for="telefono" class="block text-white text-sm font-medium mb-2">Teléfono</label>
+                                    <input type="tel" id="telefono" name="telefono"
+                                        class="w-full px-4 py-3 bg-nodos-dark border border-nodos-border rounded-xl text-white placeholder-gray-500 text-sm focus:outline-none focus:border-accent-500 focus:ring-1 focus:ring-accent-500/50 transition-all duration-300"
+                                        placeholder="(011) 1234-5678">
+                                </div>
+                                <!-- Tipo de servicio -->
+                                <div>
+                                    <label for="servicio" class="block text-white text-sm font-medium mb-2">Tipo de servicio</label>
+                                    <select id="servicio" name="servicio"
+                                        class="w-full px-4 py-3 bg-nodos-dark border border-nodos-border rounded-xl text-white text-sm focus:outline-none focus:border-accent-500 focus:ring-1 focus:ring-accent-500/50 transition-all duration-300 appearance-none cursor-pointer"
+                                        style="background-image: url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 viewBox=%220 0 12 12%22><path fill=%22%2394a3b8%22 d=%22M6 8L1 3h10z%22/></svg>'); background-repeat: no-repeat; background-position: right 12px center;">
+                                        <option value="">Seleccionar...</option>
+                                        <option value="informatica">Servicio Técnico Informático</option>
+                                        <option value="electronica">Reparación Electrónica</option>
+                                        <option value="redes">Redes e Infraestructura</option>
+                                        <option value="moviles">Reparación de Celulares</option>
+                                        <option value="datos">Recuperación de Datos</option>
+                                        <option value="cctv">Cámaras de Seguridad</option>
+                                        <option value="otro">Otro</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="grid sm:grid-cols-2 gap-5">
+                                <!-- Equipo/Marca -->
+                                <div>
+                                    <label for="equipo" class="block text-white text-sm font-medium mb-2">Equipo / Marca / Modelo</label>
+                                    <input type="text" id="equipo" name="equipo"
+                                        class="w-full px-4 py-3 bg-nodos-dark border border-nodos-border rounded-xl text-white placeholder-gray-500 text-sm focus:outline-none focus:border-accent-500 focus:ring-1 focus:ring-accent-500/50 transition-all duration-300"
+                                        placeholder="Ej: Notebook Lenovo ThinkPad">
+                                </div>
+                                <!-- Urgencia -->
+                                <div>
+                                    <label for="urgencia" class="block text-white text-sm font-medium mb-2">Nivel de urgencia</label>
+                                    <select id="urgencia" name="urgencia"
+                                        class="w-full px-4 py-3 bg-nodos-dark border border-nodos-border rounded-xl text-white text-sm focus:outline-none focus:border-accent-500 focus:ring-1 focus:ring-accent-500/50 transition-all duration-300 appearance-none cursor-pointer"
+                                        style="background-image: url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 viewBox=%220 0 12 12%22><path fill=%22%2394a3b8%22 d=%22M6 8L1 3h10z%22/></svg>'); background-repeat: no-repeat; background-position: right 12px center;">
+                                        <option value="">Seleccionar...</option>
+                                        <option value="normal">Normal</option>
+                                        <option value="urgente">Urgente</option>
+                                        <option value="consulta">Solo consulta / presupuesto</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <!-- Mensaje -->
+                            <div>
+                                <label for="mensaje" class="block text-white text-sm font-medium mb-2">Descripción del problema o consulta</label>
+                                <textarea id="mensaje" name="mensaje" rows="5"
+                                    class="w-full px-4 py-3 bg-nodos-dark border border-nodos-border rounded-xl text-white placeholder-gray-500 text-sm focus:outline-none focus:border-accent-500 focus:ring-1 focus:ring-accent-500/50 transition-all duration-300 resize-none"
+                                    placeholder="Contanos qué le pasa a tu equipo o qué servicio necesitás..."></textarea>
+                            </div>
+                            
+                            <!-- Submit -->
+                            <button type="submit" class="w-full py-4 bg-gradient-to-r from-primary-600 to-accent-500 text-white font-bold text-lg rounded-xl hover:scale-[1.02] hover:shadow-lg hover:shadow-primary-600/30 transition-all duration-300 flex items-center justify-center gap-2">
+                                <i class="fas fa-paper-plane"></i> Enviar consulta
+                            </button>
+                            
+                            <p class="text-nodos-text text-xs text-center">
+                                O contactanos directamente por 
+                                <a href="https://wa.me/5491112345678" class="text-green-400 hover:underline">WhatsApp <i class="fab fa-whatsapp"></i></a>
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== MAPA ==================== -->
+<section id="mapa" class="py-20 bg-nodos-dark">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12" data-animate>
+            <h2 class="font-heading font-black text-3xl sm:text-4xl text-white mb-3">Cómo <span class="gradient-text">llegar</span></h2>
+            <p class="text-nodos-text">Estamos ubicados en una zona de fácil acceso con estacionamiento cercano.</p>
+        </div>
+        <div data-animate class="rounded-2xl overflow-hidden border border-nodos-border shadow-2xl">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3284.0168878895283!2d-58.38375908477038!3d-34.60373888045955!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4aa9f0a6da5edb%3A0x11bead4e234e558b!2sObelisco!5e0!3m2!1ses-419!2sar!4v1690000000000"
+                width="100%" 
+                height="450" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade"
+                class="w-full">
+            </iframe>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-6 mt-8" data-animate>
+            <div class="flex items-center gap-3 text-nodos-text text-sm">
+                <i class="fas fa-car text-accent-400"></i>
+                <span>Estacionamiento a 50m</span>
+            </div>
+            <div class="flex items-center gap-3 text-nodos-text text-sm">
+                <i class="fas fa-bus text-accent-400"></i>
+                <span>Líneas de colectivo: 5, 29, 64, 152</span>
+            </div>
+            <div class="flex items-center gap-3 text-nodos-text text-sm">
+                <i class="fas fa-train text-accent-400"></i>
+                <span>Subte: Estación a 3 cuadras</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="relative bg-nodos-darker border-t border-nodos-border">
+        <!-- Gradient border top -->
+        <div class="h-[3px] bg-gradient-to-r from-primary-900 via-primary-500 to-accent-500"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+                
+                <!-- Column 1: Logo & Description -->
+                <div class="lg:col-span-1">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-primary-600 to-accent-500 flex items-center justify-center">
+                            <i class="fas fa-microchip text-white text-lg"></i>
+                        </div>
+                        <div class="font-heading">
+                            <span class="text-lg font-bold text-white">NODOS</span>
+                            <span class="text-lg font-bold gradient-text"> ELECTRÓNICA</span>
+                        </div>
+                    </div>
+                    <p class="text-nodos-text text-sm leading-relaxed mb-6">
+                        Laboratorio de electrónica y servicio técnico informático con más de 10 años de experiencia. 
+                        Soluciones profesionales para particulares y empresas.
+                    </p>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-10 h-10 rounded-lg bg-nodos-card border border-nodos-border flex items-center justify-center text-nodos-text hover:text-accent-400 hover:border-accent-500/50 transition-all duration-300 hover:scale-110">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-lg bg-nodos-card border border-nodos-border flex items-center justify-center text-nodos-text hover:text-accent-400 hover:border-accent-500/50 transition-all duration-300 hover:scale-110">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-lg bg-nodos-card border border-nodos-border flex items-center justify-center text-nodos-text hover:text-accent-400 hover:border-accent-500/50 transition-all duration-300 hover:scale-110">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Column 2: Navigation -->
+                <div>
+                    <h4 class="font-heading font-bold text-white text-lg mb-5">Navegación</h4>
+                    <ul class="space-y-3">
+                        <li>
+                            <a href="index.html" class="text-nodos-text hover:text-accent-400 transition-colors duration-300 text-sm flex items-center gap-2">
+                                <i class="fas fa-chevron-right text-[10px] text-primary-600"></i> Inicio
+                            </a>
+                        </li>
+                        <li>
+                            <a href="servicios.html" class="text-nodos-text hover:text-accent-400 transition-colors duration-300 text-sm flex items-center gap-2">
+                                <i class="fas fa-chevron-right text-[10px] text-primary-600"></i> Servicios
+                            </a>
+                        </li>
+                        <li>
+                            <a href="contacto.html" class="text-nodos-text hover:text-accent-400 transition-colors duration-300 text-sm flex items-center gap-2">
+                                <i class="fas fa-chevron-right text-[10px] text-primary-600"></i> Contacto
+                            </a>
+                        </li>
+                        <li>
+                            <a href="contacto.html#mapa" class="text-nodos-text hover:text-accent-400 transition-colors duration-300 text-sm flex items-center gap-2">
+                                <i class="fas fa-chevron-right text-[10px] text-primary-600"></i> Cómo llegar
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Column 3: Schedule -->
+                <div>
+                    <h4 class="font-heading font-bold text-white text-lg mb-5">Horarios</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex justify-between text-nodos-text">
+                            <span>Lunes a Viernes</span>
+                            <span class="text-white font-medium">9:00 - 18:00</span>
+                        </li>
+                        <li class="flex justify-between text-nodos-text">
+                            <span>Sábados</span>
+                            <span class="text-white font-medium">9:00 - 13:00</span>
+                        </li>
+                        <li class="flex justify-between text-nodos-text">
+                            <span>Domingos</span>
+                            <span class="text-red-400 font-medium">Cerrado</span>
+                        </li>
+                    </ul>
+                    <div class="mt-5 p-3 rounded-lg bg-primary-900/20 border border-primary-800/30">
+                        <p class="text-xs text-primary-300">
+                            <i class="fas fa-info-circle mr-1"></i>
+                            Atención con turno previo para diagnósticos especializados
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Column 4: Contact -->
+                <div>
+                    <h4 class="font-heading font-bold text-white text-lg mb-5">Contacto</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start gap-3 text-nodos-text">
+                            <i class="fas fa-map-marker-alt text-accent-400 mt-0.5"></i>
+                            <span>Av. Tecnología 1234,<br>Ciudad, Provincia</span>
+                        </li>
+                        <li>
+                            <a href="tel:+5491112345678" class="flex items-center gap-3 text-nodos-text hover:text-accent-400 transition-colors duration-300">
+                                <i class="fas fa-phone text-accent-400"></i>
+                                (011) 1234-5678
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://wa.me/5491112345678" class="flex items-center gap-3 text-nodos-text hover:text-accent-400 transition-colors duration-300">
+                                <i class="fab fa-whatsapp text-accent-400"></i>
+                                +54 9 11 1234-5678
+                            </a>
+                        </li>
+                        <li>
+                            <a href="mailto:info@nodoselectronica.com" class="flex items-center gap-3 text-nodos-text hover:text-accent-400 transition-colors duration-300">
+                                <i class="fas fa-envelope text-accent-400"></i>
+                                info@nodoselectronica.com
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Copyright -->
+        <div class="border-t border-nodos-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                    <p class="text-nodos-text text-xs">
+                        &copy; 2026 <span class="text-white font-medium">Nodos Electrónica e Informática</span>. Todos los derechos reservados.
+                    </p>
+                    <p class="text-nodos-text text-xs">
+                        Diseñado con <i class="fas fa-heart text-red-500 mx-1"></i> para tu tecnología
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to top button -->
+    <button id="scroll-top" class="fixed bottom-6 right-6 w-12 h-12 bg-gradient-to-r from-primary-600 to-accent-500 text-white rounded-xl shadow-lg shadow-primary-600/25 flex items-center justify-center opacity-0 invisible transition-all duration-300 hover:scale-110 z-30">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+    
+    <script>
+        // Scroll to top
+        const scrollTopBtn = document.getElementById('scroll-top');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                scrollTopBtn.classList.remove('opacity-0', 'invisible');
+                scrollTopBtn.classList.add('opacity-100', 'visible');
+            } else {
+                scrollTopBtn.classList.add('opacity-0', 'invisible');
+                scrollTopBtn.classList.remove('opacity-100', 'visible');
+            }
+        });
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in-up');
+                    entry.target.style.opacity = '1';
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('[data-animate]').forEach(el => {
+            el.style.opacity = '0';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
